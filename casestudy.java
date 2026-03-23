@@ -97,7 +97,26 @@ class PartTimeEmployee extends Employee {
     public double calculateSalary() {
         return hourlyRate * hours;
     }
+//Rob
+    public void displayinfo(){
+
+        Employee emp1 = new FullTimeEmployee("Alice", 101, 60000);
+        Employee emp2 = new PartTimeEmployee("Bob", 102, 200, 120);
+        
+        System.out.println("=== Full-Time Employee ===");
+        emp1.displayEmployeeDetails();
+
+        System.out.println("\n=== Part-Time Employee ===");
+        emp2.displayEmployeeDetails();
+        
+        Employee[] employees = {emp1, emp2};
+        for (Employee emp : employees) {
+            emp.displayEmployeeDetails();
+            System.out.println("--------------------------");
+        }
+    }
 }
+
 
 
 
