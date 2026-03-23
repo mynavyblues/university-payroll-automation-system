@@ -1,0 +1,79 @@
+public class casestudy {
+    public static void main(String[] args) {
+        
+    }
+}
+
+//ange
+class Employee{ 
+    private String name;
+    private int id;
+
+    public Employee(String name, int id) {
+        this.name = name;
+        this.id = id;
+    }
+
+    public String getName(){
+        return this.name;
+    }
+
+    public int getid(){
+        return this.id;
+    }
+
+    //eto ung i-ooverride
+    public double calculateSalary(){
+        return 0;
+    }
+}
+//write here next
+
+// mon
+
+class FullTimeEmployee extends Employee {
+    private double monthlySalary;
+
+    public FullTimeEmployee(String name, int id, double monthlySalary) {
+        super(name, id);
+        this.monthlySalary = monthlySalary;
+    }
+
+    public double getMonthlySalary() {
+        return monthlySalary;
+    }
+
+    @Override
+    public double calculateSalary() {
+        return this.monthlySalary;
+    }
+}
+
+class PartTimeEmployee extends Employee {
+    private double hourlyRate;
+    private int hours;
+
+    public PartTimeEmployee(String name, int id, double hourlyRate, int hours) {
+        super(name, id);
+        this.hourlyRate = hourlyRate;
+        this.hours = hours;
+    }
+
+    public double getHourlyRate() {
+        return hourlyRate;
+    }
+
+    public int getHours() {
+        return hours;
+    }
+
+    @Override
+    public double calculateSalary() {
+        return hourlyRate * hours;
+    }
+}
+
+
+
+
+
