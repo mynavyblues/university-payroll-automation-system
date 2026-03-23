@@ -82,6 +82,8 @@ class FullTimeEmployee extends Employee {
         return this.monthlySalary;
     }
 
+
+    //Override display to have a unique display for full time
     @Override
     public void displayEmployeeDetails(){
         super.displayEmployeeDetails();
@@ -118,7 +120,7 @@ class PartTimeEmployee extends Employee {
         return this.hourlyRate * this.hours;
     }
 
-    
+    //Override display to have a unique display for full time
     @Override
     public void displayEmployeeDetails(){
         super.displayEmployeeDetails();
