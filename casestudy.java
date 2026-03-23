@@ -1,19 +1,22 @@
-public class casestudy {
-    public static void main(String[] args) {
-        
-    }
-}
+// ==========================================================================
+// University Payroll Automation System
+// This system calculates salaries and taxes for full-time and part-time employees.
+// ==========================================================================
 
-//ange
+// ---- Employee Class (Abstract) ------------------------------------------------
 abstract class Employee{ 
+
+    // Encapsulated attributes (private)
     private String name;
     private int id;
 
+    // Constructor to initialize name and id
     public Employee(String name, int id) {
         this.name = name;
         this.id = id;
     }
 
+    // Getters for name and id
     public String getName(){
         return this.name;
     }
@@ -22,10 +25,10 @@ abstract class Employee{
         return this.id;
     }
 
-    //overridden by subclasses -manio
+    // Abstract method to calculate salary (to be overridden by subclasses)
     public abstract double calculateSalary();
 
-    // tax deduction logic (shared both subclasses)
+    // Method to calculate tax based on salary (shared by all employees)
     public double calculateTax(double salary) {
         if (salary >= 50000) {
             return salary * 0.2; // 20% tax for high earners
@@ -40,85 +43,108 @@ abstract class Employee{
         }
     }
 
-    // display employee details (shared both subclasses) - manio
+    // Display employee details along with salary and tax information
     public void displayEmployeeDetails() {
         double salary = calculateSalary();
         double tax = calculateTax(salary);
         double netSalary = salary - tax;
-        System.out.println("Employee Name: " + this.name);
-        System.out.println("Employee ID: " + this.id);
+
+        System.out.println("----- EMPLOYEE DETAILS -----"); 
+        System.out.println("Employee Type: " + getClass().getSimpleName()); //gets the name of the class of the onject
+        System.out.println("Name: " + this.name);
+        System.out.println("ID: " + this.id);
         System.out.println("Gross Salary: " + salary);
         System.out.println("Tax: " + tax);
         System.out.println("Net Salary: " + netSalary);
+        
     }
 }
-//write here next
 
-// mon
-
+// ---- FullTimeEmployee Class ------------------------------------------------
 class FullTimeEmployee extends Employee {
+
     private double monthlySalary;
 
+    // Constructor using super() to initialize name and id, and also initializing monthlySalary
     public FullTimeEmployee(String name, int id, double monthlySalary) {
         super(name, id);
         this.monthlySalary = monthlySalary;
     }
 
+    // Getter for monthlySalary
     public double getMonthlySalary() {
-        return monthlySalary;
+        return this.monthlySalary;
     }
 
+    // Override calculateSalary to return monthly salary for full-time employees
     @Override
     public double calculateSalary() {
         return this.monthlySalary;
     }
 
+    @Override
+    public void displayEmployeeDetails(){
+        super.displayEmployeeDetails();
+        System.out.println("Monthly Salary: " + this.monthlySalary);
+    }
+
 }
 
+// ---- PartTimeEmployee Class ------------------------------------------------
 class PartTimeEmployee extends Employee {
+
     private double hourlyRate;
     private int hours;
 
+    // Constructor using super() to initialize name and id, and also initializing hourlyRate and hours
     public PartTimeEmployee(String name, int id, double hourlyRate, int hours) {
         super(name, id);
         this.hourlyRate = hourlyRate;
         this.hours = hours;
     }
 
+    // Getters for hourlyRate and hours
     public double getHourlyRate() {
-        return hourlyRate;
+        return this.hourlyRate;
     }
 
     public int getHours() {
-        return hours;
+        return this.hours;
     }
 
+    // Override calculateSalary to return hourly rate multiplied by hours for part-time employees
     @Override
     public double calculateSalary() {
-        return hourlyRate * hours;
+        return this.hourlyRate * this.hours;
     }
-//Rob
-    public void displayinfo(){
 
-        Employee emp1 = new FullTimeEmployee("Alice", 101, 60000);
-        Employee emp2 = new PartTimeEmployee("Bob", 102, 200, 120);
-        
-        System.out.println("=== Full-Time Employee ===");
-        emp1.displayEmployeeDetails();
-
-        System.out.println("\n=== Part-Time Employee ===");
-        emp2.displayEmployeeDetails();
-        
-        Employee[] employees = {emp1, emp2};
-        for (Employee emp : employees) {
-            emp.displayEmployeeDetails();
-            System.out.println("--------------------------");
-        }
+    
+    @Override
+    public void displayEmployeeDetails(){
+        super.displayEmployeeDetails();
+        System.out.println("Hours: " + this.hours);
+        System.out.println("Hourly Rate: " + this.hourlyRate);
     }
 }
 
-
-
-
-
-
+// ---- Main Class ------------------------------------------------
+public class casestudy {
+    public static void main(String[] args) {
+        
+        // Polymorphism: objects created using the Employee reference type
+        Employee[] employees = {
+            
+            new FullTimeEmployee("Alice", 101, 60000),
+            new PartTimeEmployee("Bob", 102, 20, 120),
+            new FullTimeEmployee("Charlie", 103, 45000),
+            new PartTimeEmployee("Diana", 104, 15, 80)
+        };
+        
+        // Display details for each employee
+        for (Employee emp : employees) {
+            emp.displayEmployeeDetails();
+            System.out.println("---------------------------");
+            System.out.println(" ");
+        }
+    }
+}
